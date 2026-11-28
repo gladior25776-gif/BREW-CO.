@@ -51,26 +51,6 @@ p{margin:0 0 14px}
 @media(min-width:900px){.bean:nth-child(n+7){display:block}}
 @keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0)}50%{transform:translate3d(14px,50vh,0) rotate(200deg)}100%{transform:translate3d(-10px,115vh,0) rotate(400deg)}}
 
-/* brewing loop: one 9s cycle, all parts share the duration so they stay in sync */
-.machine .stream,.machine .level,.machine .surface,.machine .steam{animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:linear}
-.stream{transform-box:fill-box;animation-name:pour}
-.level{animation-name:fill}
-.surface{animation-name:surf}
-.steam{animation-name:steamUp}
-@keyframes pour{0%{transform:scaleY(0);transform-origin:50% 0}6%,78%{transform:scaleY(1);transform-origin:50% 0}78.1%{transform:scaleY(1);transform-origin:50% 100%}85%,100%{transform:scaleY(0);transform-origin:50% 100%}}
-@keyframes fill{0%,6%{transform:translateY(66px)}78%,90%{transform:translateY(5px)}98%,100%{transform:translateY(66px)}}
-@keyframes surf{0%,22%{opacity:0}40%,90%{opacity:1}97%,100%{opacity:0}}
-@keyframes steamUp{0%,55%{opacity:0;transform:translateY(10px)}70%{opacity:.9}90%{opacity:.7;transform:translateY(-12px)}100%{opacity:0;transform:translateY(-22px)}}
-.wisp{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.8s ease-in-out infinite alternate}
-.w2{animation-delay:-.9s}.w3{animation-delay:-1.8s}
-@keyframes sway{from{transform:skewX(-7deg) scaleY(.94)}to{transform:skewX(7deg) scaleY(1.06)}}
-.needle{transform-origin:92px 86px;animation:gauge 4.5s ease-in-out infinite alternate}
-@keyframes gauge{from{transform:rotate(-50deg)}to{transform:rotate(55deg)}}
-.led{animation:blink 1.6s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-.bar{transform-box:fill-box;transform-origin:0 50%;animation:prog 9s linear infinite}
-@keyframes prog{0%,4%{transform:scaleX(0)}78%{transform:scaleX(1)}85%,100%{transform:scaleX(0)}}
-
 .about{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
 .boards{width:100%;filter:drop-shadow(0 22px 28px rgba(42,27,20,.28))}
 .about p{color:var(--soft);max-width:52ch;margin-bottom:0}
@@ -89,26 +69,34 @@ p{margin:0 0 14px}
 .foot-links a:hover{border-color:#F2B01E}
 .footer small{margin-top:14px;color:#9C8E79}
 
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.bean{display:none!important}
-  .hero-copy>*,.wisp,.needle,.led,.bar{animation:none}
-  .machine .stream,.machine .level,.machine .surface,.machine .steam{animation:none}
-  .stream{transform:scaleY(1)}.level{transform:translateY(5px)}.surface{opacity:1}.steam{opacity:.6}
-}
-
-/* hero: calmer spacing */
-h1{font-size:clamp(2.2rem,8.4vw,4.6rem)}
-.hero{padding:clamp(36px,6vw,60px) 0 clamp(24px,4vw,40px)}
-.hero-in{gap:32px}
-.hero-copy h1{margin-bottom:18px}
-.hero-copy p{font-size:1.08rem;margin-bottom:18px}
-.hours{display:inline-block;margin:0;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.95rem;color:var(--gold);font-weight:600}
-.hero-copy .hours,.visit .hours{margin-bottom:0}
-.cta{flex-wrap:nowrap;gap:12px;margin-top:28px}
-.cta .btn{flex:1 1 0;min-height:48px;padding:0 14px;font-size:.98rem;white-space:nowrap}
-@media(min-width:640px){.cta .btn{flex:0 0 auto;padding:0 28px}}
-.machine{max-height:clamp(300px,50vh,420px)}
-@media(min-width:900px){.hero-in{gap:40px}.machine{max-height:min(560px,72vh)}}
+/* hero */
+h1{font-size:clamp(2.1rem,8vw,4.4rem)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(40px,6vw,72px)}
+.hero-in{gap:36px}
+.hero-copy h1{margin-bottom:14px}
+.hero-copy p{font-size:1.08rem;margin:0}
+.cta{flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.cta .btn{flex:0 0 auto;min-height:50px;padding:0 30px;font-size:1rem}
+.link{font-weight:600;padding-bottom:2px;border-bottom:1.5px solid var(--gold);transition:color .2s}
+.link:hover{color:var(--gold)}
+.beans{display:none}
+@media(min-width:900px){.beans{display:block}.hero{min-height:calc(100svh - var(--nav));display:flex;align-items:center}.hero-in{grid-template-columns:1.1fr .9fr;gap:56px}}
+/* real-photo pour */
+.pour{position:relative;width:min(100%,400px);margin-inline:auto;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#1b1410;box-shadow:0 30px 60px -28px rgba(42,27,20,.55);isolation:isolate}
+.pour-in{position:absolute;inset:0;transform-origin:50% 60%;animation:breathe 16s ease-in-out infinite alternate}
+.pour-in img{width:100%;height:100%;object-fit:cover}
+.pour-in>span{position:absolute;pointer-events:none}
+.flow{left:43%;top:42%;width:1.3%;height:25%;border-radius:4px;background:linear-gradient(180deg,rgba(255,214,150,0),rgba(255,214,150,.85) 25%,rgba(255,214,150,0) 50%,rgba(255,214,150,.85) 75%,rgba(255,214,150,0));background-size:100% 200%;animation:shim 1s linear infinite;opacity:.7}
+.drop{left:43.2%;top:42%;width:1.7%;aspect-ratio:1;border-radius:50%;background:#D49A58;opacity:0;animation:dropfall 1.4s cubic-bezier(.45,0,.85,.55) infinite}
+.fill{left:28.4%;top:54.4%;width:22.6%;height:20%;border-radius:4px 4px 10px 10px;background:linear-gradient(#B06A2C,#5A2F12);mix-blend-mode:multiply;opacity:.8;transform-origin:50% 100%;animation:glassfill 8s ease-in-out infinite}
+.puff{width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 68%);opacity:0;animation:puffup 5.5s ease-out infinite}
+.p1{left:51%;top:42%}.p2{left:60%;top:44%;animation-delay:-1.8s}.p3{left:68%;top:42%;animation-delay:-3.6s}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.04)}}
+@keyframes shim{from{background-position:0 0}to{background-position:0 100%}}
+@keyframes dropfall{0%{top:42%;opacity:0}12%{opacity:1}85%{opacity:1}100%{top:66%;opacity:0}}
+@keyframes glassfill{0%{transform:scaleY(.2)}70%,88%{transform:scaleY(.62)}100%{transform:scaleY(.2)}}
+@keyframes puffup{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.7}100%{opacity:0;transform:translateY(-70px) scale(1.7)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bean{display:none!important}.hero-copy>*,.pour-in,.pour-in>span{animation:none}.drop{display:none}.puff{opacity:.3}}
 /* menu with photos */
 .menu-group+.menu-group{margin-top:clamp(36px,5vw,60px)}
 .menu-group h3{font:600 1.7rem/1.1 var(--font-display),Georgia,serif;color:var(--gold);margin:0 0 6px}

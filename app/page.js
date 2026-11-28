@@ -1,7 +1,7 @@
 import site, { hoursText } from "../lib/site";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import BrewMachine from "../components/BrewMachine";
+import HeroPour from "../components/HeroPour";
 import Beans from "../components/Beans";
 
 export default function Home() {
@@ -16,13 +16,12 @@ export default function Home() {
             <div className="hero-copy">
               <h1>{site.tagline}</h1>
               <p>{site.intro}</p>
-              <p className="hours">{hoursText}</p>
               <div className="cta">
                 <a className="btn btn-gold" href={links.maps} target="_blank" rel="noopener noreferrer">Get directions</a>
-                <a className="btn btn-line" href={links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a className="link" href={links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
               </div>
             </div>
-            <div className="stage"><BrewMachine /></div>
+            <HeroPour />
           </div>
         </section>
 
