@@ -1,0 +1,25 @@
+{
+  "name": "Brew & Co.",
+  "tagline": "Slow-poured coffee, late into the night.",
+  "intro": "A neighbourhood café in Masab Tank, Hyderabad. Come in for one cup, stay for another.",
+  "url": "https://brew-co.vercel.app",
+  "address": {
+    "line1": "H.No. 10-2-289/42/A, Shantinagar Colony",
+    "line2": "Masab Tank, Hyderabad, Telangana 500028"
+  },
+  "hours": { "days": "Every day", "open": "9:30 AM", "close": "11:45 PM" },
+  "links": {
+    "instagram": "https://www.instagram.com/brew_ndco?cnvx=ODRoeHVwZ3plOTZj",
+    "instagramHandle": "@brew_ndco",
+    "maps": "https://share.google/RMwNIIW7l1puqbjIu"
+  },
+  "about": "Brew & Co. is a café in Shanthi Nagar, Masab Tank. We grind, pour and serve every cup fresh, and we stay open until 11:45 PM so there is always time for one more.",
+  "menu": [
+    { "name": "Espresso", "desc": "A short, strong shot pulled to order." },
+    { "name": "Cappuccino", "desc": "Espresso under thick, silky foam." },
+    { "name": "Signature Latte", "desc": "Smooth milk coffee with hand-poured latte art." },
+    { "name": "Cold Brew", "desc": "Steeped slowly, served over ice." },
+    { "name": "Filter Coffee", "desc": "Strong decoction with hot, frothy milk." },
+    { "name": "Hot Chocolate", "desc": "Rich, creamy and made for late evenings." }
+  ]
+}
