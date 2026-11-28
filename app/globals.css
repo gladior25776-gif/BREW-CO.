@@ -12,7 +12,7 @@ h1{font-size:clamp(2.5rem,7.4vw,4.6rem)}
 h2{font-size:clamp(1.9rem,4.6vw,3rem);margin-bottom:clamp(16px,2.4vw,28px)}
 p{margin:0 0 14px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-.sec{padding-block:clamp(40px,7vw,96px)}
+.sec{padding-block:clamp(52px,8vw,104px)}
 .alt{background:var(--paper)}
 
 .nav{position:sticky;top:0;z-index:20;height:var(--nav);padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-sizing:content-box}
@@ -31,7 +31,6 @@ p{margin:0 0 14px}
 .btn-line:hover{background:var(--ink);color:#fff}
 .btn:active{transform:scale(.97)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-@media(max-width:480px){.cta .btn{flex:1 1 100%}}
 
 .hero{position:relative;overflow:hidden;padding:clamp(24px,5vw,48px) 0 clamp(20px,4vw,40px);background:radial-gradient(ellipse 70% 60% at 72% 50%,#FFF6DD 0%,#fff 62%)}
 .hero-in{position:relative;z-index:1;display:grid;gap:8px;align-items:center}
@@ -77,20 +76,10 @@ p{margin:0 0 14px}
 .about p{color:var(--soft);max-width:52ch;margin-bottom:0}
 @media(min-width:820px){.about{grid-template-columns:1.1fr .9fr}}
 
-.menu{list-style:none;margin:0;padding:0;display:grid;column-gap:56px}
-.menu li{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
-.menu strong{font-family:var(--font-display),Georgia,serif;font-size:1.5rem;font-weight:600}
-.menu span{color:var(--soft)}
-@media(min-width:720px){.menu{grid-template-columns:1fr 1fr}}
 
-.gallery{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.gallery img{width:100%;height:100%;object-fit:cover;border-radius:18px}
-.g1{grid-column:1/-1;aspect-ratio:3/2}.g2{aspect-ratio:1/1}.g3{aspect-ratio:1/1}
-@media(min-width:820px){.gallery{grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:16px}.g1{grid-column:1;grid-row:1/3;aspect-ratio:auto}.g2,.g3{aspect-ratio:auto;min-height:220px}}
-
+@media(min-width:820px){
 .visit{text-align:center;display:flex;flex-direction:column;align-items:center}
 .addr{font-size:1.2rem;margin-bottom:8px}
-.visit .cta{justify-content:center}
 
 .footer{background:var(--ink);color:#EADFCB;padding:clamp(32px,6vw,56px) 0 calc(24px + env(safe-area-inset-bottom))}
 .foot-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
@@ -107,3 +96,32 @@ p{margin:0 0 14px}
   .machine .stream,.machine .level,.machine .surface,.machine .steam{animation:none}
   .stream{transform:scaleY(1)}.level{transform:translateY(5px)}.surface{opacity:1}.steam{opacity:.6}
 }
+
+/* hero: calmer spacing */
+h1{font-size:clamp(2.2rem,8.4vw,4.6rem)}
+.hero{padding:clamp(36px,6vw,60px) 0 clamp(24px,4vw,40px)}
+.hero-in{gap:32px}
+.hero-copy h1{margin-bottom:18px}
+.hero-copy p{font-size:1.08rem;margin-bottom:18px}
+.hours{display:inline-block;margin:0;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.95rem;color:var(--gold);font-weight:600}
+.hero-copy .hours,.visit .hours{margin-bottom:0}
+.cta{flex-wrap:nowrap;gap:12px;margin-top:28px}
+.cta .btn{flex:1 1 0;min-height:48px;padding:0 14px;font-size:.98rem;white-space:nowrap}
+@media(min-width:640px){.cta .btn{flex:0 0 auto;padding:0 28px}}
+.machine{max-height:clamp(300px,50vh,420px)}
+@media(min-width:900px){.hero-in{gap:40px}.machine{max-height:min(560px,72vh)}}
+/* menu with photos */
+.menu-group+.menu-group{margin-top:clamp(36px,5vw,60px)}
+.menu-group h3{font:600 1.7rem/1.1 var(--font-display),Georgia,serif;color:var(--gold);margin:0 0 6px}
+.menu{list-style:none;margin:0;padding:0;display:grid;column-gap:56px}
+.menu li{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.menu img{width:92px;height:92px;flex:none;border-radius:18px;object-fit:cover;background:var(--paper)}
+.menu strong{display:block;font:600 1.45rem/1.15 var(--font-display),Georgia,serif;margin-bottom:4px}
+.menu span{display:block;color:var(--soft);font-size:.96rem;line-height:1.5}
+@media(min-width:720px){.menu{grid-template-columns:1fr 1fr}.menu img{width:112px;height:112px}}
+/* visit + footer: more air */
+.visit{gap:0}.visit h2{margin-bottom:22px}.addr{font-size:1.15rem;line-height:1.7;margin-bottom:20px}
+.foot-in{gap:0}.foot-logo{margin-bottom:26px}
+.foot-links{flex-direction:column;align-items:center;gap:12px!important;margin:0 0 28px!important}
+@media(min-width:640px){.foot-links{flex-direction:row;gap:32px!important}}
+.footer small{margin:0}
