@@ -12,7 +12,7 @@ export const metadata = {
   description: `${site.intro} ${hoursText}.`,
   openGraph: { title, description: site.intro, type: "website", images: ["/images/hero.webp"] },
 };
-export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#1A120D" };
 
 const ld = {
   "@context": "https://schema.org",
