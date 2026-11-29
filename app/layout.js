@@ -10,7 +10,7 @@ export const metadata = {
   metadataBase: new URL(site.url),
   title,
   description: `${site.intro} ${hoursText}.`,
-  openGraph: { title, description: site.intro, type: "website", images: ["/images/boards.webp"] },
+  openGraph: { title, description: site.intro, type: "website", images: ["/images/hero.webp"] },
 };
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 
@@ -27,6 +27,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <noscript><style>{".rv{opacity:1!important;transform:none!important}"}</style></noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
         {children}
       </body>
